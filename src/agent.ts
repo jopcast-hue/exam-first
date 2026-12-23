@@ -1,7 +1,8 @@
 import { decide } from "./rules.ts";
-import type { Decision, Reader } from "./types.ts";
+import type { Decision, Reader, Shipment } from "./types.ts";
 
-export type Answer = { decision: Decision; reply: string; error?: string };
+/** `form` is what the reader understood. The screen shows it, so a person can check and correct it. */
+export type Answer = { decision: Decision; reply: string; form: Shipment | null; error?: string };
 
 const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
 
@@ -20,9 +21,11 @@ export function checkReply(reply: string, d: Decision): void {
 
 export async function answer(message: string, reader: Reader): Promise<Answer> {
   let decision: Decision;
+  let form: Shipment | null = null;
   let error: string | undefined;
   try {
-    decision = decide(await reader.read(message));
+    form = await reader.read(message);
+    decision = decide(form);
   } catch (e) {
     // If reading fails, a person takes over. The agent never fills the gap.
     decision = { action: "handoff", reason: "reader_failed" };
@@ -30,5 +33,5 @@ export async function answer(message: string, reader: Reader): Promise<Answer> {
   }
   const reply = writeReply(decision);
   checkReply(reply, decision);
-  return error ? { decision, reply, error } : { decision, reply };
+  return error ? { decision, reply, form, error } : { decision, reply, form };
 }

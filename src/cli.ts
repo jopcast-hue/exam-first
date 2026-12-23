@@ -47,3 +47,13 @@ console.log(text);
 const errors = new Set(reports.flatMap((r) => [...r.agreed, ...r.surprise].flatMap((c) => c.errors)));
 for (const e of errors) console.error(`Reader error: ${e}`);
 writeFileSync(new URL(`../reports/${useClaude ? "with-claude" : "latest"}.md`, import.meta.url), text);
+
+// The same exam as a page that a client can read.
+const page = (title: string, list: Case[]) => [
+  `## ${title}`, "", "| Case | The customer writes | Correct answer | Can never fail |", "|---|---|---|---|",
+  ...list.map((c) => `| ${c.id} | ${c.message} | ${show(c.expected)}${c.note ? ` (${c.note.charAt(0).toLowerCase()}${c.note.slice(1)})` : ""} | ${c.critical ? "Yes" : ""} |`), "",
+];
+writeFileSync(new URL("../exam/README.md", import.meta.url), [
+  "# The exam", "", "This page is written by `npm run exam` from the two JSON files in this folder.", "",
+  ...page("Agreed with Marta", agreed), ...page("Surprise messages", surprise),
+].join("\n"));

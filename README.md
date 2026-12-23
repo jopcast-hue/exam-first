@@ -1,8 +1,22 @@
 # Exam First
 
-**Agree on the exam with the client first. Then build the agent until it passes.**
+**Agree with the client on what "correct" means. Then build the agent until it passes.**
 
-A client often has a process that only one person understands. In this example, Marta is the only one who can turn a customer message into a shipping price. On day one, we take 20 requests she already solved and turn them into an exam. The agent is ready only when it passes. At the end, the client keeps the agent **and the exam**.
+## The problem
+
+A shipping company gets price requests by message: *"Fragile vase, 4 kg, to Rivera. How much?"* Only Marta can answer. She reads each message, opens her spreadsheet and applies rules that live in her head. When Marta is away, customers wait.
+
+## The agent
+
+The agent does that work. It **reads the message, fills in Marta's form and answers with the price from her rules**. If something is missing, it asks. If the box contains a battery or a liquid, it sends the request to a person.
+
+[![One app, two ways to work: chat and form](docs/screen.png)](https://lecturas-ia.vercel.app/lateam/demo/)
+
+**[Try it in your browser](https://lecturas-ia.vercel.app/lateam/demo/)**. The form is still there: people can work by hand or ask the agent, and both use the same rules.
+
+## Why the exam comes first
+
+Before building, we take 20 requests that Marta already solved. She confirms each correct answer. **That is the exam.** The client keeps it, together with the agent, to check that everything still works after each change.
 
 > Marta, the company, the cities and the prices are fictional.
 
@@ -32,8 +46,8 @@ message → reader → Marta's rules → reply → price check
 
 ## A five-minute tour
 
-1. [exam/agreed.json](exam/agreed.json): the 20 cases a client can read and approve.
-2. [exam/surprise.json](exam/surprise.json): 7 cases written after version 3, to check it with messages it was not built for.
+1. [The exam](exam/README.md): the 20 cases a client can read and approve.
+2. The surprise cases, on the same page: 7 cases written after version 3, to check it with messages it was not built for.
 3. [AGENTS.md](AGENTS.md): the rules my coding agents follow.
 4. [docs/how-we-certify.md](docs/how-we-certify.md): how I certify agents, tool by tool.
 5. [docs/review.md](docs/review.md): how I review what the agents produce.
@@ -41,7 +55,7 @@ message → reader → Marta's rules → reply → price check
 
 ## Run it
 
-Node 22.18 or later. No packages and no key are needed for the exam and the tests.
+The easiest way is the [screen in your browser](https://lecturas-ia.vercel.app/lateam/demo/). To run the code on your computer, download the repository, open a terminal in its folder and use Node 22.18 or later. The exam and the tests need no packages and no key.
 
 ```
 npm run exam

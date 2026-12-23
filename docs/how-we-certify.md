@@ -21,6 +21,19 @@ We certify **one tool, in one published version of one agent**. "The agent works
 5. **Turn each failure into a case.** The same error should not come back in silence.
 6. **Certify again** when the model, the prompt or the tool changes.
 
+## The exam is only one part
+
+| Part | The question it answers |
+|---|---|
+| **Certification** | Which tools passed, and in which version? |
+| **Regression** | Did something that worked stop working? |
+| **Limits** | What can the agent never do, and when must a person confirm? |
+| **Failures** | How has it failed before, and which case covers that now? |
+| **Maintenance** | What do we test again each month, or when the model changes? |
+| **Cost** | How much does each agent spend? |
+
+This repository shows the first step of that work: how to get the exam from the person who does the job.
+
 ## Two things this has caught
 
 - **A tool that existed but was never offered to the model.** The agent could not use it, and nothing showed an error.

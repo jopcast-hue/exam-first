@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Exam First · Marta's shipping prices</title>
+<style>
+:root{--ink:#16171a;--soft:#5d6066;--line:#dededb;--ok:#12824c;--bad:#c5402e;--bg:#f6f5f1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1080px;margin:auto;padding:28px 20px 60px}h1{font-size:30px;line-height:1.15;margin:0 0 8px}h2{font-size:19px;margin:0 0 4px}
+p{margin:0 0 10px}.soft{color:var(--soft);font-size:14.5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:20px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+#log{height:236px;overflow:auto;background:#eef0ea;border-radius:10px;padding:12px;margin:10px 0}.m{max-width:86%;width:fit-content;background:#fff;border-radius:10px;padding:8px 12px;margin:0 0 8px}.m.me{margin-left:auto;background:#d9fdd3}
+button,input,select{font:inherit;font-weight:400}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:8px 12px}button.main{background:var(--ink);color:#fff;border-color:var(--ink);font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #7fbf9f;outline-offset:1px}
+.try{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.try button{font-size:13.5px;padding:5px 9px;text-align:left}
+#send{display:flex;gap:8px}#msg{flex:1;min-width:0}input:not([type=checkbox]),select{width:100%;border:1px solid #b9bab6;border-radius:9px;padding:8px 10px;background:#fff}
+#form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}#form label{font-size:14px;font-weight:600}#form .c{display:flex;gap:8px;align-items:center;font-weight:500}
+#result{margin-top:14px;border-radius:10px;padding:12px 14px;background:#eef0ea;font-weight:700;font-size:18px}
+.vs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.score{font-size:18px;font-weight:700;margin:8px 0}.no{color:var(--bad)}.yes{color:var(--ok)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14.5px}th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}th{border-top:0}
+</style>
+</head>
+<body><main>
+<h1>One app, two ways to work: ask the agent or use the form</h1>
+<p>A shipping company gets price requests by message, and only Marta knows how to answer. This agent reads the message, fills in Marta's form and answers with the price from her rules.</p>
+<p class="soft">Fictional company and prices. This screen uses version 3, which reads with fixed patterns, not AI. It did not pass the surprise cases, so it is not ready to go live.</p>
+<div class="grid">
+<section class="card"><h2>1 · Ask by message</h2><p class="soft">The agent fills in the form on its own.</p>
+<div id="log" aria-live="polite"><div class="m">Hi! Tell me what you want to send and where.</div></div>
+<form id="send"><input id="msg" aria-label="Your message" placeholder="Example: 8 kg to Puerto Claro" autocomplete="off"><button class="main">Send</button></form>
+<div class="try" id="try"></div></section>
+<section class="card"><h2>2 · Or do it by hand</h2><p class="soft">Check what the agent understood, or fill it in yourself.</p>
+<form id="form">
+<label>City<input id="city" list="cities" autocomplete="off"></label><label>Weight of one box (kg)<input id="kg" type="number" min="0.1" step="any"></label>
+<label>Size in cm<input id="size" placeholder="50 x 40 x 40" autocomplete="off"></label><label>Boxes<input id="boxes" type="number" min="1" step="1" value="1"></label>
+<label class="c"><input id="fragile" type="checkbox">Fragile</label><label class="c"><input id="restricted" type="checkbox">Battery or liquid</label>
+</form><datalist id="cities"></datalist><div id="result" aria-live="polite"></div></section>
+</div>
+<section class="card"><h2>3 · Give the agent its exam</h2>
+<p class="soft">20 requests that Marta solved and approved, plus 7 surprise messages kept for the end.</p>
+<div class="vs"><button data-v="v1">Test version 1</button><button data-v="v2">Test version 2</button><button data-v="v3" class="main">Test version 3</button></div>
+<div id="exam" aria-live="polite"></div></section>
+</main>
+<script type="module">
+/*SOURCE*/
+
+// Screen only. Prices, answers and scores come from the code above.
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text, className: cls ?? "" });
+for (const c of KNOWN_CITIES) $("cities").append(Object.assign(document.createElement("option"), { value: c.replace(/\b\w/g, (l) => l.toUpperCase()) }));
+
+function readForm() {
+  const size = $("size").value.match(/([\d.]+)\D+([\d.]+)\D+([\d.]+)/);
+  return {
+    city: $("city").value.trim() || null,
+    weightKg: Number($("kg").value) > 0 ? Number($("kg").value) : null,
+    sizeCm: size ? [Number(size[1]), Number(size[2]), Number(size[3])] : null,
+    boxes: Math.max(1, Math.floor(Number($("boxes").value) || 1)),
+    fragile: $("fragile").checked,
+    restricted: $("restricted").checked,
+  };
+}
+const showResult = () => { $("result").textContent = writeReply(decide(readForm())); };
+function fillForm(s) {
+  $("city").value = (s.city ?? "").replace(/\b\w/g, (l) => l.toUpperCase());
+  $("kg").value = s.weightKg ?? "";
+  $("size").value = s.sizeCm ? s.sizeCm.join(" x ") : "";
+  $("boxes").value = s.boxes;
+  $("fragile").checked = s.fragile;
+  $("restricted").checked = s.restricted;
+  showResult();
+}
+async function ask(text) {
+  const a = await answer(text, READERS.v3);
+  if (a.form) fillForm(a.form);
+  $("log").append(el("div", text, "m me"), el("div", a.reply, "m"));
+  $("log").scrollTop = $("log").scrollHeight;
+}
+$("send").addEventListener("submit", (e) => { e.preventDefault(); const t = $("msg").value.trim(); if (t) { $("msg").value = ""; ask(t); } });
+$("form").addEventListener("submit", (e) => e.preventDefault());
+$("form").addEventListener("input", showResult);
+for (const t of ["Fragile vase, 4 kg, to Rivera.", "2 boxes of 4 kg each to Puerto Claro.", "How much to Rivera?", "2 kg of perfume to Isla Brava.", "A 4-kilo box to Rivera, please."]) {
+  const b = el("button", t); b.type = "button"; b.addEventListener("click", () => ask(t)); $("try").append(b);
+}
+const show = (d) => (d.action === "quote" ? "$" + (d.totalCents / 100).toFixed(2) : d.action === "ask" ? "Ask: " + d.missing.join(" and ") : "Send to a person");
+for (const b of document.querySelectorAll("[data-v]")) b.addEventListener("click", async () => {
+  const r = await runExam(AGREED, SURPRISE, READERS[b.dataset.v]);
+  const cases = new Map([...AGREED, ...SURPRISE].map((c) => [c.id, c]));
+  const pass = r.verdict.status === "certified";
+  const table = document.createElement("table");
+  const row = (tag, xs) => { const tr = document.createElement("tr"); for (const x of xs) tr.append(el(tag, x)); table.append(tr); };
+  row("th", ["What it got wrong", "Correct answer", "Agent's answer"]);
+  for (const f of [...r.agreed, ...r.surprise]) if (f.passed < f.runs) row("td", [cases.get(f.id).message, show(cases.get(f.id).expected), show(f.got)]);
+  const box = el("div", "", "scroll"); box.append(table);
+  $("exam").replaceChildren(
+    el("p", `Marta's exam: ${score(r.agreed)} · Surprise messages: ${score(r.surprise)}`, "score"),
+    el("p", pass ? "✓ It can go live" : "✕ It does not go live", "score " + (pass ? "yes" : "no")), box);
+});
+showResult();
+</script></body></html>
