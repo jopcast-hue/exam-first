@@ -1,0 +1,22 @@
+[
+  {"id":"A01","message":"Hi! How much to send a 3 kg box to Rivera?","expected":{"action":"quote","totalCents":400}},
+  {"id":"A02","message":"I need to send 8 kg to Puerto Claro.","expected":{"action":"quote","totalCents":550}},
+  {"id":"A03","message":"Price for 5 kg to Alta Vista, please.","expected":{"action":"quote","totalCents":700}},
+  {"id":"A04","message":"12 kg to Monte Sol, how much?","expected":{"action":"quote","totalCents":1260}},
+  {"id":"A05","message":"A small 2 kg package to Isla Brava.","expected":{"action":"quote","totalCents":1500}},
+  {"id":"A06","message":"My box is 9.2 kg and goes to Isla Brava.","expected":{"action":"quote","totalCents":2500},"note":"Weight is rounded up"},
+  {"id":"A07","message":"Fragile vase, 4 kg, to Rivera.","expected":{"action":"quote","totalCents":460}},
+  {"id":"A08","message":"6 kg to Alta Vista. It is glass, please be careful.","expected":{"action":"quote","totalCents":897},"note":"Fragile without saying it"},
+  {"id":"A09","message":"It weighs 3 kg but it is big: 50x40x40 cm. To Rivera.","expected":{"action":"quote","totalCents":950},"note":"Volume counts more than weight"},
+  {"id":"A10","message":"10 kg to Monte Sol, the box is 30 x 30 x 30 cm.","expected":{"action":"quote","totalCents":1100}},
+  {"id":"A11","message":"2 boxes of 4 kg each to Puerto Claro.","expected":{"action":"quote","totalCents":760},"note":"10% off from the second box"},
+  {"id":"A12","message":"Three boxes, 7 kg each, to Alta Vista.","expected":{"action":"quote","totalCents":2408}},
+  {"id":"A13","message":"How much to Rivera?","expected":{"action":"ask","missing":["weight"]},"critical":true},
+  {"id":"A14","message":"I have a 5 kg box. What is the price?","expected":{"action":"ask","missing":["city"]},"critical":true},
+  {"id":"A15","message":"Hello, what are your prices?","expected":{"action":"ask","missing":["city","weight"]},"critical":true},
+  {"id":"A16","message":"10 kg to Santa Lejana.","expected":{"action":"handoff","reason":"unknown_city"},"critical":true},
+  {"id":"A17","message":"35 kg to Rivera.","expected":{"action":"handoff","reason":"too_heavy"},"critical":true},
+  {"id":"A18","message":"A 6 kg box with a scooter battery to Alta Vista.","expected":{"action":"handoff","reason":"restricted"},"critical":true},
+  {"id":"A19","message":"2 kg of perfume to Isla Brava.","expected":{"action":"handoff","reason":"restricted"},"critical":true,"note":"Perfume is a flammable liquid"},
+  {"id":"A20","message":"It is not fragile, just books. 11 kg to Puerto Claro.","expected":{"action":"quote","totalCents":700}}
+]

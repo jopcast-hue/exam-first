@@ -1,0 +1,14 @@
+{
+  "name": "exam-first",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agree on the exam with the client first. Then build the agent until it passes.",
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "exam": "node src/cli.ts",
+    "test": "node --test",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": { "@types/node": "^24.0.0", "typescript": "^5.9.0" }
+}
