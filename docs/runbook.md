@@ -16,13 +16,13 @@ For the engineer who takes over.
 
 ## Change the model
 
-Run `npm run exam -- --claude` with the new model in `src/readers/claude.ts` and compare the report with the last one. Do not switch if a critical case fails.
+Set `AI_READER_URL` to the address of the reading service and run `npm run exam -- --ai`. It calls the service once per case, saves what the AI understood and writes the report. Compare it with the last one. Do not switch if a critical case fails.
 
 ## Too many requests go to a person
 
 | Reason | What to check |
 |---|---|
-| `reader_failed` | The key, the API status and the error shown by the exam |
+| `reader_failed` | The service, its daily limit and the error shown by the exam |
 | `unknown_city` | Is it a new city or a spelling the reader misses? |
 | `restricted` | Is the reader too careful? Review real messages with the client |
 

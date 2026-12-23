@@ -18,4 +18,5 @@ The agent that wrote the change does not approve it.
 | Finding | Decision |
 |---|---|
 | Version 3 passed 20/20, but failed 5 of 7 surprise cases, one of them critical | Not released |
-| The Claude reader was only tested with simulated answers | Say it clearly in the README and leave the score out |
+| Version 4 (AI) answered the customer in 5 of 27 cases instead of filling in the form | Not released. Cause fixed in version 5; exam pending |
+| The surprise cases helped to improve version 5 | They no longer count as a surprise. Write new ones |

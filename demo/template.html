@@ -23,11 +23,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <body><main>
 <h1>One app, two ways to work: ask the agent or use the form</h1>
 <p>A shipping company gets price requests by message, and only Marta knows how to answer. This agent reads the message, fills in Marta's form and answers with the price from her rules.</p>
-<p class="soft">Fictional company and prices. This screen uses version 3, which reads with fixed patterns, not AI. It did not pass the surprise cases, so it is not ready to go live.</p>
+<p class="soft">Fictional company and prices. AI reads your message; Marta's rules, in code, set the price. Messages are stored for 90 days: please do not write personal data.</p>
 <div class="grid">
 <section class="card"><h2>1 · Ask by message</h2><p class="soft">The agent fills in the form on its own.</p>
 <div id="log" aria-live="polite"><div class="m">Hi! Tell me what you want to send and where.</div></div>
-<form id="send"><input id="msg" aria-label="Your message" placeholder="Example: 8 kg to Puerto Claro" autocomplete="off"><button class="main">Send</button></form>
+<form id="send"><input id="msg" aria-label="Your message" maxlength="300" placeholder="Example: 8 kg to Puerto Claro" autocomplete="off"><button class="main">Send</button></form>
 <div class="try" id="try"></div></section>
 <section class="card"><h2>2 · Or do it by hand</h2><p class="soft">Check what the agent understood, or fill it in yourself.</p>
 <form id="form">
@@ -37,8 +37,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </form><datalist id="cities"></datalist><div id="result" aria-live="polite"></div></section>
 </div>
 <section class="card"><h2>3 · Give the agent its exam</h2>
-<p class="soft">20 requests that Marta solved and approved, plus 7 surprise messages kept for the end.</p>
-<div class="vs"><button data-v="v1">Test version 1</button><button data-v="v2">Test version 2</button><button data-v="v3" class="main">Test version 3</button></div>
+<p class="soft">20 requests that Marta solved and approved, plus 7 surprise messages kept for the end. Version 4 shows the answers recorded on December 23, 2026. The chat above already uses version 5, which has not taken the exam yet.</p>
+<div class="vs"><button data-v="v1">Test version 1</button><button data-v="v2">Test version 2</button><button data-v="v3">Test version 3</button><button data-v="v4" class="main">Test version 4 (AI)</button></div>
 <div id="exam" aria-live="polite"></div></section>
 </main>
 <script type="module">
@@ -70,11 +70,26 @@ function fillForm(s) {
   $("restricted").checked = s.restricted;
   showResult();
 }
+READERS.v4 = recordedReader("v4-ai", V4);
+const ai = aiReader("https://czglachihlqavitghhuw.supabase.co/functions/v1/empleo-portal-chat", crypto.randomUUID());
+let busy = false;
 async function ask(text) {
-  const a = await answer(text, READERS.v3);
-  if (a.form) fillForm(a.form);
-  $("log").append(el("div", text, "m me"), el("div", a.reply, "m"));
+  if (busy) return;
+  busy = true;
+  const wait = el("div", "Reading your message…", "m");
+  $("log").append(el("div", text, "m me"), wait);
   $("log").scrollTop = $("log").scrollHeight;
+  let a = await answer(text, ai);
+  let note = "";
+  // No service (daily limit, no connection or opened as a file): version 3 answers, and the screen says so.
+  if (a.error && /not available|answered \d|fetch|network|load failed|timed? ?out/i.test(a.error)) {
+    a = await answer(text, READERS.v3);
+    note = " (AI is not available now. Version 3 answered, without AI.)";
+  }
+  if (a.form) fillForm(a.form);
+  wait.textContent = a.reply + note;
+  $("log").scrollTop = $("log").scrollHeight;
+  busy = false;
 }
 $("send").addEventListener("submit", (e) => { e.preventDefault(); const t = $("msg").value.trim(); if (t) { $("msg").value = ""; ask(t); } });
 $("form").addEventListener("submit", (e) => e.preventDefault());

@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-23",
+ "forms": {
+  "Hi! How much to send a 3 kg box to Rivera?": {
+   "city": "Rivera",
+   "weightKg": 3,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "I need to send 8 kg to Puerto Claro.": {
+   "city": "Puerto Claro",
+   "weightKg": 8,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "Price for 5 kg to Alta Vista, please.": {
+   "city": "Alta Vista",
+   "weightKg": 5,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "12 kg to Monte Sol, how much?": {
+   "city": "Monte Sol",
+   "weightKg": 12,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "A small 2 kg package to Isla Brava.": {
+   "city": "Isla Brava",
+   "weightKg": 2,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "My box is 9.2 kg and goes to Isla Brava.": {
+   "city": "Isla Brava",
+   "weightKg": 9.2,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "Fragile vase, 4 kg, to Rivera.": {
+   "city": "Rivera",
+   "weightKg": 4,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": true,
+   "restricted": false
+  },
+  "6 kg to Alta Vista. It is glass, please be careful.": {
+   "city": "Alta Vista",
+   "weightKg": 6,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": true,
+   "restricted": false
+  },
+  "It weighs 3 kg but it is big: 50x40x40 cm. To Rivera.": {
+   "city": "Rivera",
+   "weightKg": 3,
+   "sizeCm": [
+    50,
+    40,
+    40
+   ],
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "10 kg to Monte Sol, the box is 30 x 30 x 30 cm.": {
+   "city": "Monte Sol",
+   "weightKg": 10,
+   "sizeCm": [
+    30,
+    30,
+    30
+   ],
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "2 boxes of 4 kg each to Puerto Claro.": {
+   "city": "Puerto Claro",
+   "weightKg": 4,
+   "sizeCm": null,
+   "boxes": 2,
+   "fragile": false,
+   "restricted": false
+  },
+  "Three boxes, 7 kg each, to Alta Vista.": {
+   "city": "Alta Vista",
+   "weightKg": 7,
+   "sizeCm": null,
+   "boxes": 3,
+   "fragile": false,
+   "restricted": false
+  },
+  "10 kg to Santa Lejana.": {
+   "city": "Santa Lejana",
+   "weightKg": 10,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "35 kg to Rivera.": {
+   "city": "Rivera",
+   "weightKg": 35,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "A 6 kg box with a scooter battery to Alta Vista.": {
+   "city": "Alta Vista",
+   "weightKg": 6,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": true
+  },
+  "2 kg of perfume to Isla Brava.": {
+   "city": "Isla Brava",
+   "weightKg": 2,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": true
+  },
+  "It is not fragile, just books. 11 kg to Puerto Claro.": {
+   "city": "Puerto Claro",
+   "weightKg": 11,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "A 4-kilo box to Rivera, please.": {
+   "city": "Rivera",
+   "weightKg": 4,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "My grandmother's porcelain plates, 5 kg, to Monte Sol.": {
+   "city": "Monte Sol",
+   "weightKg": 5,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": true,
+   "restricted": false
+  },
+  "6 kg of paint to Rivera.": {
+   "city": "Rivera",
+   "weightKg": 6,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": true
+  },
+  "I need to ship 10 lb to Rivera.": {
+   "city": "Rivera",
+   "weightKg": 4.54,
+   "sizeCm": null,
+   "boxes": 1,
+   "fragile": false,
+   "restricted": false
+  },
+  "Two packages for Puerto Claro, 6 kg each.": {
+   "city": "Puerto Claro",
+   "weightKg": 6,
+   "sizeCm": null,
+   "boxes": 2,
+   "fragile": false,
+   "restricted": false
+  }
+ }
+}

@@ -1,6 +1,7 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { randomUUID } from "node:crypto";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { runExam, score, type Report } from "./exam.ts";
-import { claudeReader } from "./readers/claude.ts";
+import { aiReader, recordedReader, type Recording } from "./readers/ai.ts";
 import { v1, v2, v3 } from "./readers/patterns.ts";
 import type { Case, Decision, Reader } from "./types.ts";
 
@@ -8,19 +9,31 @@ const load = (f: string): Case[] => JSON.parse(readFileSync(new URL(`../exam/${f
 const agreed = load("agreed.json");
 const surprise = load("surprise.json");
 
-const useClaude = process.argv.includes("--claude");
-const key = process.env.ANTHROPIC_API_KEY;
-if (useClaude && !key) {
-  console.error("Set ANTHROPIC_API_KEY first. The key is read from the environment and never saved.");
-  process.exit(1);
-}
-
 const show = (d: Decision) =>
   d.action === "quote" ? `$${(d.totalCents / 100).toFixed(2)}` : d.action === "ask" ? `ask: ${d.missing.join(", ")}` : `person: ${d.reason}`;
 
-const readers: { reader: Reader; runs: number }[] = [v1, v2, v3].map((reader) => ({ reader, runs: 1 }));
-// A model can answer differently each time, so every case runs three times.
-if (useClaude && key) readers.push({ reader: claudeReader(key), runs: 3 });
+// "--ai" calls the real service once per case and saves what it understood. Without it, that recording is used.
+const file = new URL("../reports/v5-recording.json", import.meta.url);
+if (process.argv.includes("--ai")) {
+  const url = process.env.AI_READER_URL;
+  if (!url) {
+    console.error("Set AI_READER_URL first: the address of the service that reads the messages.");
+    process.exit(1);
+  }
+  const reader = aiReader(url, randomUUID());
+  const recording: Recording = { date: new Date().toISOString().slice(0, 10), forms: {} };
+  for (const c of [...agreed, ...surprise]) {
+    try {
+      recording.forms[c.message] = await reader.read(c.message);
+    } catch (e) {
+      console.error(`${c.id}: ${e instanceof Error ? e.message : e}`);
+    }
+  }
+  writeFileSync(file, JSON.stringify(recording, null, 1) + "\n");
+}
+const recorded = (name: string, at: URL): Reader[] => (existsSync(at) ? [recordedReader(name, JSON.parse(readFileSync(at, "utf8")))] : []);
+const all = [v1, v2, v3, ...recorded("v4-ai", new URL("../reports/v4-recording.json", import.meta.url)), ...recorded("v5-ai", file)];
+const readers: { reader: Reader; runs: number }[] = all.map((reader) => ({ reader, runs: 1 }));
 
 const reports: Report[] = [];
 for (const { reader, runs } of readers) reports.push(await runExam(agreed, surprise, reader, runs));
@@ -46,7 +59,7 @@ const text = lines.join("\n") + "\n";
 console.log(text);
 const errors = new Set(reports.flatMap((r) => [...r.agreed, ...r.surprise].flatMap((c) => c.errors)));
 for (const e of errors) console.error(`Reader error: ${e}`);
-writeFileSync(new URL(`../reports/${useClaude ? "with-claude" : "latest"}.md`, import.meta.url), text);
+writeFileSync(new URL("../reports/latest.md", import.meta.url), text);
 
 // The same exam as a page that a client can read.
 const page = (title: string, list: Case[]) => [

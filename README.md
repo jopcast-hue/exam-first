@@ -27,10 +27,13 @@ Before building, we take 20 requests that Marta already solved. She confirms eac
 | v1: keywords | 14/20 | 2/7 | No |
 | v2: more patterns | 19/20 | 2/7 | No |
 | v3: understands "not fragile" | **20/20** | **2/7** | **No** |
+| v4: reads with AI | 17/20 | **5/7** | No |
 
 Version 3 looks perfect until someone writes "6 kg of paint" or "a 4-kilo box". **The exam stopped a release that a demo would have approved.** See the [full report](reports/latest.md).
 
-The next version reads the message with Claude. That reader is written and its error handling is tested, but **its score is not here yet because it has not been run with a real key**.
+Version 4 reads with AI. It understands "a 4-kilo box", pounds and porcelain, but sometimes it answered the customer ("I am sorry...") instead of filling in the form. Those requests went to a person: no price was invented.
+
+Version 5 fixes that cause and is the one in the [browser demo](https://lecturas-ia.vercel.app/lateam/demo/). **It has not taken the exam yet.** It also needs new surprise cases, because these ones helped to improve it.
 
 ## How it works
 
@@ -62,7 +65,7 @@ npm run exam
 npm test
 ```
 
-To add the Claude reader, set `ANTHROPIC_API_KEY` in your environment and run `npm run exam -- --claude`. Each case runs three times, because a model can answer differently each time.
+The AI scores come from [recorded answers](reports/v4-recording.json), so you can repeat them without a key. One run per case; a real certification repeats each case, because AI can answer differently each time.
 
 ## What this is not
 
